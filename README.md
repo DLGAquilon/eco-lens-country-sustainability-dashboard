@@ -69,9 +69,9 @@ To protect sensitive credentials while maintaining the application's real-time f
 
 2. **Environment Variables**: Select the Environment Variables tab.
 
-3. **Key Entry**: Add the key `NEXT_PUBLIC_OPENWEATHER_API_KEY` with your specific API token.
+3. **Key Entry**: Add the key `NEXT_PUBLIC_OPENWEATHER_API_KEY` with your OpenWeather API token. The app also accepts the legacy name `NEXT_PUBLIC_OPENWEATHER_KEY`.
 
-4. **Deployment**: Redeploy the application to ensure the server-side and client-side scripts can access the secret without exposing it in the public GitHub repository.
+4. **Deployment**: Restart the development server or redeploy so the application can load the environment variable. Because the key uses the `NEXT_PUBLIC_` prefix, it is included in client-side code; restrict the key in your OpenWeather account and do not reuse a private server-only credential.
 
 #### Note on Free Tier Limits
 

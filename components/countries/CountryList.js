@@ -50,7 +50,7 @@ export default function CountryList({ allCountries }) {
   const filtered = allCountries.filter(
     (c) =>
       c.name.toLowerCase().includes(query.toLowerCase()) ||
-      c.region.toLowerCase().includes(query.toLowerCase()),
+      (c.region || "").toLowerCase().includes(query.toLowerCase()),
   );
 
   // 2. Sorting logic
@@ -145,17 +145,32 @@ export default function CountryList({ allCountries }) {
         sorted.length > 0 && (
           <div className="text-center pt-12 pb-10">
             <p className="text-slate-400 text-sm italic">
-              You've reached the end of the world. 🌍
+              You&apos;ve reached the end of the world. 🌍
             </p>
           </div>
         )
       )}
 
-      {/*  EMPTY STATE  */}
-      {sorted.length === 0 && (
+      {/* EMPTY STATES */}
+      {allCountries.length === 0 ? (
+        <div className="text-center py-20 bg-white/50 rounded-3xl border-2 border-dashed border-slate-200">
+          <p className="text-slate-700 font-medium font-display text-lg">
+            Country data is currently unavailable.
+          </p>
+          <p className="text-slate-500 mt-2">
+            The country data service could not be reached. Please try again.
+          </p>
+          <button
+            onClick={() => window.location.reload()}
+            className="mt-5 px-5 py-2 rounded-xl bg-nature-950 text-white font-semibold"
+          >
+            Retry
+          </button>
+        </div>
+      ) : sorted.length === 0 && (
         <div className="text-center py-20 bg-white/50 rounded-3xl border-2 border-dashed border-slate-200">
           <p className="text-slate-400 font-medium font-display text-lg">
-            No countries found matching "{query}"
+            No countries found matching &quot;{query}&quot;
           </p>
         </div>
       )}

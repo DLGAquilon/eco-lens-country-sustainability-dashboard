@@ -73,7 +73,7 @@ export default function AirQualityCard({ aqi, city, theme }) {
       desc: "Severe atmospheric contamination. Health alert level reached; emergency conditions may occur, affecting all individuals regardless of sensitivity.",
     },
   };
-  const status = aqiConfig[aqi] || aqiConfig[1];
+  const status = aqiConfig[aqi];
 
   // Dynamic Text Colors based on the theme sent by CountryClientView
   const mainTextColor = theme === "dark" ? "text-white" : "text-nature-950";
@@ -84,7 +84,9 @@ export default function AirQualityCard({ aqi, city, theme }) {
   return (
     <div
       className={`glass-card p-6 border-l-4 transition-all duration-500 ${
-        status.variant === "danger"
+        !status
+          ? "border-slate-400 bg-slate-400/10"
+          : status.variant === "danger"
           ? "border-red-500 bg-red-500/10"
           : status.variant === "warning"
             ? "border-amber-500 bg-amber-500/10"
@@ -104,27 +106,33 @@ export default function AirQualityCard({ aqi, city, theme }) {
             {city}
           </p>
         </div>
-        <Badge variant={status.variant}>{status.label}</Badge>
+        <Badge variant={status?.variant || "accent"}>
+          {status?.label || "Unavailable"}
+        </Badge>
       </div>
 
       <div className="flex items-center gap-6">
         <div
           className={`h-16 w-16 rounded-2xl flex items-center justify-center text-3xl font-black text-white shadow-lg transition-transform duration-500 ${
-            status.variant === "danger"
+            !status
+              ? "bg-slate-500"
+              : status.variant === "danger"
               ? "bg-red-500 shadow-red-900/20"
               : status.variant === "warning"
                 ? "bg-amber-500 shadow-amber-900/20"
                 : "bg-emerald-500 shadow-emerald-900/20"
           }`}
         >
-          {aqi}
+          {aqi ?? "--"}
         </div>
 
         <div className="flex-1">
           <p
             className={`text-sm leading-relaxed font-medium italic transition-colors duration-500 ${descTextColor}`}
           >
-            "{status.desc}"
+            {status
+              ? `"${status.desc}"`
+              : "Air quality data is currently unavailable."}
           </p>
         </div>
       </div>
