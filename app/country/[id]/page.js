@@ -20,7 +20,8 @@
  * - Uses client component for state management, animations, and user interactions
  */
 
-import { fetchEcoCountries, fetchAirQuality, fetchCurrentWeather } from "@/lib/api-client";
+import { fetchAirQuality, fetchCurrentWeather } from "@/lib/api-client";
+import { fetchEcoCountries } from "@/lib/countries";
 import { calculateEcoScore } from "@/lib/utils";
 import CountryClientView from "./CountryClientView";
 

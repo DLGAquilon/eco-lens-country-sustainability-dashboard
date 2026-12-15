@@ -135,6 +135,10 @@ export default function CountryClientView({
   };
 
   const styles = getTemporalStyles(weatherData);
+  const flagUrl =
+    typeof country.flag === "string" && country.flag.trim()
+      ? country.flag.trim()
+      : null;
 
   return (
     <div
@@ -152,11 +156,21 @@ export default function CountryClientView({
         {/* 2. Hero Identity Section */}
         <section className="flex flex-col lg:flex-row gap-10 items-center justify-between">
           <div className="flex flex-col md:flex-row gap-8 items-center text-center md:text-left">
-            <img
-              src={country.flag}
-              alt={`${country.name} Flag`}
-              className={`w-48 h-32 md:w-64 md:h-44 object-cover rounded-[2.5rem] shadow-2xl ring-8 ${styles.mode === "night" ? "ring-white/5" : "ring-black/5"}`}
-            />
+            {flagUrl ? (
+              <img
+                src={flagUrl}
+                alt={`${country.name} Flag`}
+                className={`w-48 h-32 md:w-64 md:h-44 object-cover rounded-[2.5rem] shadow-2xl ring-8 ${styles.mode === "night" ? "ring-white/5" : "ring-black/5"}`}
+              />
+            ) : (
+              <div
+                role="img"
+                aria-label={`${country.name} flag unavailable`}
+                className="flex h-32 w-48 items-center justify-center rounded-[2.5rem] bg-slate-100 text-sm text-slate-500 md:h-44 md:w-64"
+              >
+                Flag unavailable
+              </div>
+            )}
             <div className="space-y-4">
               <h1 className="text-6xl md:text-7xl font-black tracking-tighter">
                 {country.name}

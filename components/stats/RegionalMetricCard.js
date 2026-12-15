@@ -65,7 +65,13 @@ export default function RegionalMetricCard({ city, theme }) {
   useEffect(() => {
     const fetchRegionalData = async () => {
       try {
-        const API_KEY = process.env.NEXT_PUBLIC_OPENWEATHER_KEY;
+        const API_KEY =
+          process.env.NEXT_PUBLIC_OPENWEATHER_API_KEY ||
+          process.env.NEXT_PUBLIC_OPENWEATHER_KEY;
+
+        if (!API_KEY) {
+          throw new Error("Missing OpenWeather API key.");
+        }
 
         const [weatherRes, airRes] = await Promise.all([
           fetch(

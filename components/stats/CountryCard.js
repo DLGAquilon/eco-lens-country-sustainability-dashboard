@@ -53,6 +53,8 @@ import { motion } from "framer-motion";
 
 export default function CountryCard({ country }) {
   const { name, flag, capital, region, population } = country;
+  const flagUrl =
+    typeof flag === "string" && flag.trim() ? flag.trim() : null;
 
   return (
     <motion.div
@@ -69,11 +71,21 @@ export default function CountryCard({ country }) {
       >
         {/* Flag Section */}
         <div className="relative h-44 w-full overflow-hidden">
-          <img
-            src={flag}
-            alt={`${name} flag`}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          />
+          {flagUrl ? (
+            <img
+              src={flagUrl}
+              alt={`${name} flag`}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          ) : (
+            <div
+              role="img"
+              aria-label={`${name} flag unavailable`}
+              className="flex h-full w-full items-center justify-center bg-slate-100 text-sm text-slate-400"
+            >
+              Flag unavailable
+            </div>
+          )}
           <div className="absolute top-3 right-3">
             <Badge variant={region === "Europe" ? "default" : "accent"}>
               {region}

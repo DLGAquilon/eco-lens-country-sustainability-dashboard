@@ -57,25 +57,22 @@ EcoLens is engineered to handle real-time data volatility gracefully, ensuring t
 
 To protect sensitive credentials while maintaining the application's real-time functionality, all external API keys are managed through Vercel's Environment Variables.
 
-#### Open Weather API (Free Tier)
+#### API keys
 
-**Current Mode**: The application utilizes the Free Tier of the OpenWeather API.
+The dashboard uses REST Countries API v5 for its country list and OpenWeather for live country and regional environmental measurements.
 
-**Usage**: This key is essential for real-time air quality indexing, temperature tracking, and meteorological data in the Country Dashboard.
+Add these environment variables in Vercel Project Settings → Environment Variables:
 
-#### Vercel Integration Steps
+| Variable | Purpose |
+| :--- | :--- |
+| `RESTCOUNTRIES_API_KEY` | Server-side bearer key for REST Countries v5. Required to load countries and rankings. |
+| `NEXT_PUBLIC_OPENWEATHER_API_KEY` | OpenWeather key for air-quality and weather statistics. |
 
-1. **Project Settings**: Navigate to the Project Settings in your Vercel Dashboard.
+Select the Vercel environments where each variable should be available (Production, Preview, and/or Development), then redeploy. The REST Countries key is used only by server-side requests. OpenWeather can also use the legacy variable name `NEXT_PUBLIC_OPENWEATHER_KEY`.
 
-2. **Environment Variables**: Select the Environment Variables tab.
+#### API availability
 
-3. **Key Entry**: Add the key `NEXT_PUBLIC_OPENWEATHER_API_KEY` with your specific API token.
-
-4. **Deployment**: Redeploy the application to ensure the server-side and client-side scripts can access the secret without exposing it in the public GitHub repository.
-
-#### Note on Free Tier Limits
-
-Because the Open Weather key is in Free Mode, the application implements internal checks and state management to prevent exceeding the per-minute request limit, which could otherwise trigger the error fallbacks mentioned in Section 5.
+REST Countries retired its legacy `/v3.1` endpoint. EcoLens uses the current `/countries/v5` endpoint, which requires an API key and returns paginated results. Without the required keys, the dashboard data requests will fail and the deployment logs will report the missing key or upstream API error.
 
 ---
 

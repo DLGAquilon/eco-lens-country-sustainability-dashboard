@@ -25,7 +25,7 @@
  */
 
 import LandingClient from "@/components/layout/LandingClient";
-import { fetchEcoCountries } from "@/lib/api-client";
+import { fetchEcoCountries } from "@/lib/countries";
 import { calculateEcoScore } from "@/lib/utils";
 
 export default async function Home() {
